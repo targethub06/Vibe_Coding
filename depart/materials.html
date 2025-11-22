@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Materials</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="materials-body">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <i class="fas fa-book fa-3x text-white mb-3"></i>
+            <h1 class="text-white">Subject Materials</h1>
+            <p class="text-white">Semester <span id="semesterDisplay"></span></p>
+        </div>
+
+        <!-- Main Tabs -->
+        <ul class="nav nav-tabs justify-content-center mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="materials-tab" data-bs-toggle="tab" data-bs-target="#materials"
+                    type="button" role="tab" aria-controls="materials" aria-selected="true">Materials</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button"
+                    role="tab" aria-controls="events" aria-selected="false">Events</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="root-tab" data-bs-toggle="tab" data-bs-target="#root" type="button"
+                    role="tab" aria-controls="root" aria-selected="false">Root</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="mainTabContent">
+            <!-- Materials Tab -->
+            <div class="tab-pane fade show active" id="materials" role="tabpanel" aria-labelledby="materials-tab">
+                <div class="row" id="subjectsContainer">
+                    <!-- Subjects will be populated here -->
+                </div>
+            </div>
+
+            <!-- Events Tab -->
+            <div class="tab-pane fade" id="events" role="tabpanel" aria-labelledby="events-tab">
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <h3 class="text-white text-center mb-4">Upcoming Events</h3>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Tech Seminar</h5>
+                                <p class="card-text">Join us for an exciting seminar on emerging technologies.</p>
+                                <p class="text-muted">Date: 2023-10-15 | Time: 2:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Career Fair</h5>
+                                <p class="card-text">Meet potential employers and explore career opportunities.</p>
+                                <p class="text-muted">Date: 2023-10-20 | Time: 10:00 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Root Tab with Sub-tabs -->
+            <div class="tab-pane fade" id="root" role="tabpanel" aria-labelledby="root-tab">
+                <ul class="nav nav-tabs justify-content-center mb-4" id="rootSubTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="child-tab" data-bs-toggle="tab" data-bs-target="#child"
+                            type="button" role="tab" aria-controls="child" aria-selected="true">Child</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="question-paper-tab" data-bs-toggle="tab"
+                            data-bs-target="#question-paper" type="button" role="tab" aria-controls="question-paper"
+                            aria-selected="false">Question Paper</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="rootSubTabContent">
+                    <!-- Child Sub-tab -->
+                    <div class="tab-pane fade show active" id="child" role="tabpanel" aria-labelledby="child-tab">
+                        <div class="row">
+                            <div class="col-md-8 mx-auto">
+                                <h4 class="text-white text-center mb-4">Child Resources</h4>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Study Groups</h5>
+                                        <p class="card-text">Find and join study groups for collaborative learning.</p>
+                                        <button class="btn btn-custom">Join Group</button>
+                                    </div>
+                                </div>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Tutoring Services</h5>
+                                        <p class="card-text">Get help from peer tutors for difficult subjects.</p>
+                                        <button class="btn btn-custom">Request Tutor</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Paper Sub-tab -->
+                    <div class="tab-pane fade" id="question-paper" role="tabpanel" aria-labelledby="question-paper-tab">
+                        <div class="row">
+                            <div class="col-md-8 mx-auto">
+                                <h4 class="text-white text-center mb-4">Question Papers</h4>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Previous Year Papers</h5>
+                                        <p class="card-text">Access question papers from previous years.</p>
+                                        <button class="btn btn-custom"
+                                            onclick="downloadMaterial('Previous Year Papers')">Download</button>
+                                    </div>
+                                </div>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Sample Papers</h5>
+                                        <p class="card-text">Practice with sample question papers.</p>
+                                        <button class="btn btn-custom"
+                                            onclick="downloadMaterial('Sample Papers')">Download</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="login.html" class="btn btn-light">Back to Login</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+
+</html>
