@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Login - CivicConnect</title>
+    <meta name="description" content="Citizen login portal for reporting civic infrastructure issues">
+    <link rel="stylesheet" href="css/styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="office-page">
+    <div class="office-container">
+        <div class="office-left">
+            <div class="office-branding">
+                <div class="logo-section">
+                    <div class="logo-icon">🏛️</div>
+                    <h1 class="logo-text">Civic<span class="highlight">Connect</span></h1>
+                </div>
+                <h2 class="office-title">Citizen Portal</h2>
+                <p class="office-subtitle">Report infrastructure issues and make your community better</p>
+                <div class="office-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>AI-powered chatbot assistance</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Real-time issue tracking</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Multi-language support</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Voice input capability</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="office-right">
+            <div class="office-login-card">
+                <!-- Login Tab -->
+                <div id="loginSection">
+                    <h2 class="login-title">Citizen Login</h2>
+                    <p class="login-subtitle">Sign in to report and track issues</p>
+
+                    <form id="citizenLoginForm" class="office-form">
+                        <div class="form-group">
+                            <label for="citizenEmail" class="form-label">Email</label>
+                            <input type="email" id="citizenEmail" class="form-input"
+                                placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="citizenPassword" class="form-label">Password</label>
+                            <input type="password" id="citizenPassword" class="form-input" required>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">Sign In</button>
+                    </form>
+
+                    <div class="office-footer">
+                        <p>Don't have an account? <a href="#" id="switchToRegisterLink" class="link-primary">Register
+                                here</a></p>
+                        <a href="index.html" class="back-link">← Back to Home</a>
+                    </div>
+                </div>
+
+                <!-- Register Tab -->
+                <div id="registerSection" class="hidden">
+                    <h2 class="login-title">Citizen Registration</h2>
+                    <p class="login-subtitle">Create an account to get started</p>
+
+                    <form id="citizenRegisterForm" class="office-form">
+                        <div class="form-group">
+                            <label for="regName" class="form-label">Full Name</label>
+                            <input type="text" id="regName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" id="regEmail" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPhone" class="form-label">Phone Number</label>
+                            <input type="tel" id="regPhone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regAddress" class="form-label">Address</label>
+                            <textarea id="regAddress" class="form-textarea" rows="2" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPassword" class="form-label">Password</label>
+                            <input type="password" id="regPassword" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" id="regConfirmPassword" class="form-input" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">Register</button>
+                    </form>
+
+                    <div class="office-footer">
+                        <p>Already have an account? <a href="#" id="switchToLoginLink" class="link-primary">Login
+                                here</a></p>
+                        <a href="index.html" class="back-link">← Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <link rel="stylesheet" href="css/chatbot-float.css">
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chatbot-float.js"></script>
+    <script>
+        // Toggle between login and register
+        document.getElementById('switchToRegisterLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('registerSection').classList.remove('hidden');
+        });
+
+        document.getElementById('switchToLoginLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('registerSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+        });
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Login form handler
+        document.getElementById('citizenLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('citizenEmail').value;
+            const password = document.getElementById('citizenPassword').value;
+
+            try {
+                // Demo login - accept any credentials
+                const demoUser = {
+                    name: email.split('@')[0],
+                    email: email,
+                    id: 'CITIZEN-' + Date.now()
+                };
+
+                localStorage.setItem('token', 'demo-token-' + Date.now());
+                localStorage.setItem('user', JSON.stringify(demoUser));
+
+                showToast('Login successful! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'citizen-portal.html';
+                }, 1000);
+            } catch (error) {
+                showToast('Login failed. Please try again.', 'error');
+            }
+        });
+
+        // Register form handler
+        document.getElementById('citizenRegisterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+
+            try {
+                // Demo registration - accept all registrations
+                const demoUser = {
+                    name: name,
+                    email: email,
+                    id: 'CITIZEN-' + Date.now()
+                };
+
+                localStorage.setItem('token', 'demo-token-' + Date.now());
+                localStorage.setItem('user', JSON.stringify(demoUser));
+
+                showToast('Registration successful! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'citizen-portal.html';
+                }, 1000);
+            } catch (error) {
+                showToast('Registration failed. Please try again.', 'error');
+            }
+        });
+    </script>
+</body>
+
+</html>

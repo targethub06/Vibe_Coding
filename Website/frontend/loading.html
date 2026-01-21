@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading - CivicConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .loading-container {
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .app-name {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 2rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .status-text {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+        }
+
+        .status-icon.online {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .retry-btn {
+            margin-top: 1rem;
+            padding: 0.75rem 2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.3s ease;
+            animation: progress 3s ease-in-out;
+        }
+
+        @keyframes progress {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-container">
+        <div class="logo">🏛️</div>
+        <h1 class="app-name">CivicConnect</h1>
+        <p class="tagline">Empowering Citizens, Building Better Communities</p>
+
+        <div class="loader"></div>
+        <div class="status-text" id="statusText">Initializing...</div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="connection-status">
+            <span class="status-icon online" id="statusIcon">🌐</span>
+            <span id="connectionText">Checking connection...</span>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <p>⚠️ Unable to connect to the server</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Please check your internet connection</p>
+            <button class="retry-btn" onclick="checkConnection()">Retry</button>
+        </div>
+    </div>
+
+    <script>
+        let progress = 0;
+        let checkAttempts = 0;
+        const maxAttempts = 3;
+
+        // Update status text
+        function updateStatus(text) {
+            document.getElementById('statusText').textContent = text;
+        }
+
+        // Update progress
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        // Check internet connection
+        async function checkConnection() {
+            checkAttempts++;
+            updateStatus('Checking internet connection...');
+            document.getElementById('errorMessage').classList.remove('show');
+
+            try {
+                // Try to fetch from a reliable endpoint
+                const response = await fetch('https://www.google.com/favicon.ico', {
+                    mode: 'no-cors',
+                    cache: 'no-cache'
+                });
+
+                document.getElementById('statusIcon').textContent = '✅';
+                document.getElementById('connectionText').textContent = 'Connected';
+                updateStatus('Loading application...');
+                updateProgress(50);
+
+                // Simulate loading
+                setTimeout(() => {
+                    updateProgress(75);
+                    updateStatus('Almost ready...');
+                }, 500);
+
+                setTimeout(() => {
+                    updateProgress(100);
+                    updateStatus('Redirecting...');
+                }, 1000);
+
+                // Redirect to main page
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (error) {
+                document.getElementById('statusIcon').textContent = '❌';
+                document.getElementById('connectionText').textContent = 'No connection';
+
+                if (checkAttempts >= maxAttempts) {
+                    updateStatus('Connection failed');
+                    document.getElementById('errorMessage').classList.add('show');
+                } else {
+                    updateStatus(`Retrying... (${checkAttempts}/${maxAttempts})`);
+                    setTimeout(checkConnection, 2000);
+                }
+            }
+        }
+
+        // Start checking on page load
+        window.addEventListener('load', () => {
+            setTimeout(checkConnection, 1000);
+        });
+    </script>
+</body>
+
+</html>

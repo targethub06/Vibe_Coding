@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Connect - Report Infrastructure Issues</title>
+    <meta name="description"
+        content="Report civic infrastructure issues like potholes, streetlight faults, and water leaks in your community">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🏛️</div>
+                    <h1 class="logo-text">Civic<span class="highlight">Connect</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <!-- Auth Tabs (shown when NOT logged in) -->
+                    <div id="authTabs" class="auth-tabs">
+                        <button id="loginTabBtn" class="nav-link">Login</button>
+                        <button id="registerTabBtn" class="nav-link">Register</button>
+                        <a href="office-login.html" class="nav-link">Office Login</a>
+                    </div>
+
+                    <!-- Main Navigation (shown when logged in) -->
+                    <div id="mainNav" class="main-nav-links hidden">
+                        <a href="#home" class="nav-link active">Home</a>
+                        <a href="#my-reports" class="nav-link">My Reports</a>
+                        <a href="#track" class="nav-link">Track Status</a>
+                        <a href="#about" class="nav-link">About</a>
+                    </div>
+                </nav>
+                <div class="user-actions">
+                    <!-- Profile Tab (shown when logged in) -->
+                    <div id="userProfile" class="user-profile hidden">
+                        <span class="profile-icon">👤</span>
+                        <span id="userName" class="user-name"></span>
+                        <button id="logoutBtn" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">Make Your City Better</h2>
+                    <p class="hero-subtitle">Report infrastructure issues instantly and track their resolution in
+                        real-time</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalReports">1,247</div>
+                            <div class="stat-label">Reports Filed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="resolvedReports">892</div>
+                            <div class="stat-label">Issues Resolved</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">72%</div>
+                            <div class="stat-label">Resolution Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card">
+                        <div class="card-icon">🚧</div>
+                        <div class="card-text">Report Issues Easily</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Form Section -->
+        <section class="report-section">
+            <div class="section-header">
+                <h2 class="section-title">Report an Issue</h2>
+                <p class="section-subtitle">Help us improve your community by reporting infrastructure problems</p>
+            </div>
+
+            <div class="report-container">
+                <!-- AI Chatbot Assistant -->
+                <div class="chatbot-panel" id="chatbotPanel">
+                    <div class="chatbot-header">
+                        <div class="chatbot-title">
+                            <img src="images/aura-avatar.png" alt="Aura"
+                                style="width: 35px; height: 35px; border-radius: 50%; margin-right: 10px; border: 2px solid #667eea;">
+                            <span>Aura - AI Assistant</span>
+                        </div>
+                        <button id="toggleChatbot" class="toggle-btn">−</button>
+                    </div>
+                    <div class="chatbot-body" id="chatbotBody">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="bot-message">
+                                <div class="message-avatar">
+                                    <img src="images/aura-avatar.png" alt="Aura"
+                                        style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm Aura, your AI assistant. I'm here to help you report infrastructure
+                                        issues. What problem would you like to report?</p>
+                                    <div class="quick-options">
+                                        <button class="quick-btn" data-category="pothole">🕳️ Pothole</button>
+                                        <button class="quick-btn" data-category="streetlight">💡 Streetlight</button>
+                                        <button class="quick-btn" data-category="water">💧 Water Leak</button>
+                                        <button class="quick-btn" data-category="garbage">🗑️ Garbage</button>
+                                        <button class="quick-btn" data-category="other">📋 Other</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chatInput" class="chat-input" placeholder="Type your message...">
+                            <button id="voiceBtn" class="voice-btn" title="Voice Input">🎤</button>
+                            <button id="sendChatBtn" class="send-btn">Send</button>
+                        </div>
+                        <div class="language-selector">
+                            <label for="languageSelect">Language:</label>
+                            <select id="languageSelect" class="language-dropdown">
+                                <option value="en-US">English</option>
+                                <option value="hi-IN">हिन्दी (Hindi)</option>
+                                <option value="ta-IN">தமிழ் (Tamil)</option>
+                                <option value="te-IN">తెలుగు (Telugu)</option>
+                                <option value="bn-IN">বাংলা (Bengali)</option>
+                                <option value="mr-IN">मराठी (Marathi)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Form -->
+                <div class="form-panel">
+                    <form id="reportForm" class="report-form">
+                        <div class="form-group">
+                            <label for="issueCategory" class="form-label">Issue Category *</label>
+                            <select id="issueCategory" class="form-input" required>
+                                <option value="">Select a category</option>
+                                <option value="pothole">🕳️ Pothole</option>
+                                <option value="streetlight">💡 Streetlight Fault</option>
+                                <option value="water">💧 Water Leak</option>
+                                <option value="garbage">🗑️ Garbage Collection</option>
+                                <option value="drainage">🚰 Drainage Issue</option>
+                                <option value="road">🛣️ Road Damage</option>
+                                <option value="park">🌳 Park Maintenance</option>
+                                <option value="other">📋 Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issueTitle" class="form-label">Issue Title *</label>
+                            <input type="text" id="issueTitle" class="form-input"
+                                placeholder="Brief description of the issue" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issueDescription" class="form-label">Detailed Description *</label>
+                            <textarea id="issueDescription" class="form-textarea" rows="4"
+                                placeholder="Provide detailed information about the issue..." required></textarea>
+                            <button type="button" id="voiceDescBtn" class="voice-input-btn">🎤 Voice Input</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issuePhoto" class="form-label">Upload Photo</label>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <input type="file" id="issuePhoto" class="file-input" accept="image/*" multiple>
+                                <div class="upload-placeholder">
+                                    <span class="upload-icon">📷</span>
+                                    <p>Click or drag photos here</p>
+                                    <span class="upload-hint">Supports JPG, PNG (Max 5MB each)</span>
+                                </div>
+                                <div id="photoPreview" class="photo-preview"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Location *</label>
+                            <div class="location-controls">
+                                <button type="button" id="getCurrentLocation" class="btn-location">
+                                    📍 Use Current Location
+                                </button>
+                                <button type="button" id="selectOnMap" class="btn-location">
+                                    🗺️ Select on Map
+                                </button>
+                            </div>
+                            <div id="selectedLocation" class="selected-location hidden">
+                                <span id="locationText"></span>
+                                <button type="button" id="clearLocation" class="clear-btn">✕</button>
+                            </div>
+                            <div id="map" class="map-container hidden"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone" class="form-label">Contact Phone</label>
+                            <input type="tel" id="contactPhone" class="form-input" placeholder="+91 XXXXX XXXXX">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="resetForm" class="btn-secondary">Reset</button>
+                            <button type="submit" id="submitReport" class="btn-primary">Submit Report</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Reports Section -->
+        <section class="my-reports-section hidden" id="my-reports">
+            <div class="section-header">
+                <h2 class="section-title">My Reports</h2>
+                <div class="filter-controls">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+            <div id="reportsList" class="reports-grid"></div>
+        </section>
+
+        <!-- Track Status Section -->
+        <section class="track-section hidden" id="track">
+            <div class="section-header">
+                <h2 class="section-title">Track Report Status</h2>
+            </div>
+            <div class="track-container">
+                <div class="track-input-group">
+                    <input type="text" id="trackingId" class="track-input"
+                        placeholder="Enter Report ID (e.g., RPT-2026-001)">
+                    <button id="trackBtn" class="btn-primary">Track</button>
+                </div>
+                <div id="trackingResult" class="tracking-result hidden"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Civic<span class="highlight">Connect</span></h3>
+                    <p>Empowering citizens to build better communities</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#my-reports">My Reports</a>
+                    <a href="#track">Track Status</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 support@civicconnect.gov</p>
+                    <p>📞 1800-XXX-XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CivicConnect. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Citizen Login</h2>
+                <button class="modal-close" data-modal="loginModal">✕</button>
+            </div>
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" id="loginEmail" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-input" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Login</button>
+                <p class="modal-footer-text">
+                    Don't have an account? <a href="#" id="switchToRegister">Register here</a>
+                </p>
+                <p class="modal-footer-text">
+                    <a href="office-login.html">Office Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Citizen Registration</h2>
+                <button class="modal-close" data-modal="registerModal">✕</button>
+            </div>
+            <form id="registerForm" class="modal-form">
+                <div class="form-group">
+                    <label for="regName" class="form-label">Full Name</label>
+                    <input type="text" id="regName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail" class="form-label">Email</label>
+                    <input type="email" id="regEmail" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone" class="form-label">Phone Number</label>
+                    <input type="tel" id="regPhone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="regAddress" class="form-label">Address</label>
+                    <textarea id="regAddress" class="form-textarea" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword" class="form-label">Password</label>
+                    <input type="password" id="regPassword" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" class="form-input" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Register</button>
+                <p class="modal-footer-text">
+                    Already have an account? <a href="#" id="switchToLogin">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
